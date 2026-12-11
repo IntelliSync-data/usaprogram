@@ -1,0 +1,77 @@
+/* Design tokens (see DESIGN.md) + shared site chrome: header, navigation, footer.
+   Page-specific styles live in assets/css/pages/ and must use these variables. */
+:root{
+  /* color */
+  --blue:#1769aa; --navy:#102b50; --navy2:#1b4473; --navy-deep:#0b203a;
+  --ink:#142f53; --muted:#566a84; --subtle:#627389;
+  --line:#dde6ef; --line-soft:#e8eef5; --bg:#f5f8fc; --pale:#eaf2fb; --white:#fff;
+  --gold:#f2ae3c; --gold-ink:#8a5a0f; --cyan:#28a6d6;
+  --green:#1f7a52; --greenbg:#e7f5ee; --amber:#8a5a12; --amberbg:#fff4df; --red:#a03f3f; --redbg:#fff0ef;
+  --note-bg:#fff8e9; --note-line:#f1dfb7; --note-ink:#6f5220;
+  /* type */
+  --font-body:"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --font-display:Montserrat,"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --fs-2xs:11px; --fs-xs:12px; --fs-sm:13px; --fs-base:14px; --fs-md:16px; --fs-lg:18px;
+  /* shape, space, depth */
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-pill:999px;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px; --space-6:32px; --space-7:48px; --space-8:72px;
+  --shadow:0 12px 32px rgba(16,43,80,.08);
+}
+html{scroll-padding-top:84px}
+body{font-family:var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:var(--font-display)}
+
+/* Gold labels: gold-ink on light backgrounds (set in page CSS), bright gold only on navy. */
+.section-head .eyebrow,.cta .eyebrow{color:var(--gold-ink)}
+.hero .eyebrow,.hero .kicker,.dark .kicker,.investment .eyebrow{color:var(--gold)}
+.hero .eyebrow{font-size:var(--fs-sm)}
+
+.app-header,.app-footer{font-family:var(--font-body);line-height:1.5}
+.app-header a,.app-footer a{text-decoration:none}
+
+.app-header{position:sticky;top:0;z-index:100;height:72px;background:#fffffff5;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.app-header-inner{width:min(1280px,calc(100% - 48px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.app-logo{font-family:var(--font-display);font-weight:800;color:var(--navy);font-size:20px;letter-spacing:-.4px;line-height:1.15;white-space:nowrap}
+.app-logo span{display:block;font-family:var(--font-body);font-size:9px;font-weight:800;letter-spacing:2px;color:var(--blue)}
+.app-nav{display:flex;align-items:center;gap:2px}
+.app-nav a{display:block;padding:8px 10px;border-radius:6px;font-size:var(--fs-xs);font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.app-nav a:hover,.app-nav a.active{color:var(--blue)}
+.has-sub{position:relative}
+.app-sub{display:none;position:absolute;top:100%;left:0;min-width:230px;padding:6px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow)}
+.has-sub:hover .app-sub,.has-sub:focus-within .app-sub{display:block}
+.app-sub a{font-size:var(--fs-sm);font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink)}
+.app-sub a:hover,.app-sub a[aria-current]{background:var(--pale);color:var(--blue)}
+.app-cta{padding:11px 16px;border-radius:var(--r-sm);background:var(--blue);color:var(--white);font-size:var(--fs-xs);font-weight:700;white-space:nowrap}
+.app-cta:hover{background:var(--navy)}
+.app-menu-btn{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--white);color:var(--navy);font-size:20px;cursor:pointer}
+
+.app-footer{background:var(--navy-deep);color:#aabbd0;padding:48px 0 22px;font-size:var(--fs-sm)}
+.app-footer-inner{width:min(1280px,calc(100% - 48px));margin:auto}
+.app-foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--space-5)}
+.app-footer .app-logo{color:var(--white)}
+.app-footer .app-logo span{color:#8fc1ea}
+.app-footer p{max-width:340px;margin:12px 0 0}
+.app-footer h4{margin:0 0 10px;color:var(--white);font-size:var(--fs-xs);letter-spacing:1px;text-transform:uppercase}
+.app-footer h4~a{display:block;margin:7px 0;color:#aabbd0}
+.app-footer h4~a:hover{color:var(--white)}
+.app-copy{margin-top:28px;padding-top:15px;border-top:1px solid #ffffff22;font-size:var(--fs-xs);color:#9fb2c7}
+
+@media(max-width:1080px){
+  .app-menu-btn{display:block}
+  .app-cta{margin-left:auto}
+  .app-nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;max-height:calc(100vh - 72px);overflow:auto;padding:10px 24px 18px;background:var(--white);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  .app-header.open .app-nav{display:flex}
+  .app-sub{display:block;position:static;min-width:0;padding:0 0 6px 14px;border:0;box-shadow:none}
+}
+@media(max-width:700px){.app-foot-grid{grid-template-columns:1fr 1fr}.app-foot-grid>div:first-child{grid-column:1/-1}}
+.app-nav .app-nav-cta{display:none}
+/* Phones: logo + CTA + menu button don't fit one row, so the CTA moves into the menu. */
+@media(max-width:480px){
+  .app-header-inner,.app-footer-inner{width:calc(100% - 30px)}
+  .app-cta{display:none}
+  .app-nav .app-nav-cta{display:block;margin-top:10px;padding:12px;border-radius:var(--r-sm);background:var(--blue);color:var(--white);text-align:center}
+  .app-nav .app-nav-cta:hover{color:var(--white);background:var(--navy)}
+}
+
+/* Long CTA labels must wrap on small phones (page CSS sets nowrap). */
+@media(max-width:480px){.cta a.primary{white-space:normal;text-align:center}}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scholarship Finder | USA Program</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/common.css">
+<link rel="stylesheet" href="assets/css/pages/find-scholarships.css">
+</head>
+<body>
+<header class="app-header"><div class="app-header-inner">
+<a class="app-logo" href="index.html">USA PROGRAM<span>YOUR FUTURE. YOUR PATHWAY.</span></a>
+<nav class="app-nav" id="app-nav" aria-label="Main"><a href="index.html">Home</a><div class="has-sub"><a href="index.html#universities">Universities</a><div class="app-sub"><a href="index.html#universities">Explore Universities</a><a href="university-detail.html">University Detail</a></div></div><div class="has-sub"><a href="index.html#scholarships" class="active">Scholarships</a><div class="app-sub"><a href="find-scholarships.html" aria-current="page">Find Scholarships</a><a href="check-eligibility.html">Check Eligibility</a><a href="matching-results.html">Matching Results</a><a href="plan-application.html">Plan Your Application</a></div></div><div class="has-sub"><a href="index.html#programs">Programs</a><div class="app-sub"><a href="dual-diploma.html">Dual Diploma</a><a href="academic-english.html">Academic English</a><a href="university-pathway.html">University Pathway</a><a href="cte.html">Career & Technical Education</a></div></div><div class="has-sub"><a href="index.html#how">How It Works</a><div class="app-sub"><a href="choose.html">01 · Choose</a><a href="apply.html">02 · Apply</a><a href="prepare.html">03 · Prepare</a></div></div><a href="index.html#partners">Partner With Us</a><a class="app-nav-cta" href="index.html#contact">Get Free Consultation</a></nav>
+<a class="app-cta" href="index.html#contact">Get Free Consultation</a>
+<button class="app-menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="app-nav">☰</button>
+</div></header>
+
+<section class="hero">
+  <div class="container">
+    <p class="eyebrow">Find your opportunity</p>
+    <h1>Find Scholarships That Fit Your Future</h1>
+    <p class="lead">Explore scholarship opportunities from universities across the United States. Compare awards, review eligibility requirements, and discover financial support that matches your academic goals.</p>
+    <div class="hero-points"><span>Explore awards from multiple universities</span><span>Compare scholarship details</span><span>Plan your next step</span></div>
+  </div>
+</section>
+
+<main class="container">
+  <section class="search-panel" aria-label="Scholarship search and filters">
+    <div class="search-top">
+      <div class="search-wrap"><input id="searchInput" type="search" placeholder="Search by scholarship name or university..." aria-label="Search scholarships"></div>
+      <button class="btn-outline" id="resetBtn">Reset filters</button>
+    </div>
+    <div class="filters">
+      <div class="filter"><label for="universityFilter">UNIVERSITY</label><select id="universityFilter"><option value="">All universities</option></select></div>
+      <div class="filter"><label for="locationFilter">LOCATION</label><select id="locationFilter"><option value="">All states</option></select></div>
+      <div class="filter"><label for="levelFilter">STUDY LEVEL</label><select id="levelFilter"><option value="">All study levels</option><option>Undergraduate</option><option>Graduate</option></select></div>
+      <div class="filter"><label for="fieldFilter">ACADEMIC FIELD</label><select id="fieldFilter"><option value="">All fields</option><option>Business</option><option>Engineering</option><option>Computer Science</option><option>Arts & Humanities</option><option>Education</option></select></div>
+      <div class="filter"><label for="typeFilter">SCHOLARSHIP TYPE</label><select id="typeFilter"><option value="">All types</option><option>Merit-based</option><option>Need-based</option><option>Departmental</option></select></div>
+    </div>
+    <div class="filters" style="grid-template-columns:repeat(5,1fr);margin-top:12px">
+      <div class="filter"><label for="amountFilter">AWARD AMOUNT</label><select id="amountFilter"><option value="">Any amount</option><option value="5000">Under $5,000</option><option value="10000">$5,000 – $10,000</option><option value="20000">$10,000 – $20,000</option><option value="20001">$20,000+</option></select></div>
+      <div class="filter"><label for="deadlineFilter">DEADLINE STATUS</label><select id="deadlineFilter"><option value="">All deadlines</option><option>Open</option><option>Upcoming</option></select></div>
+      <div class="filter" style="grid-column:span 3;display:flex;align-items:end;color:#8191a5;font-size:12px">Tip: combine filters to narrow your search. Scholarship criteria vary by university.</div>
+    </div>
+  </section>
+
+  <div class="results-head">
+    <div><h2>Scholarship Opportunities</h2><p><span id="resultCount">6</span> opportunities found · Explore options from participating universities</p></div>
+    <div class="sort"><label for="sortSelect">Sort by</label><select id="sortSelect"><option value="featured">Recommended</option><option value="high">Award: High to Low</option><option value="low">Award: Low to High</option><option value="name">Scholarship Name</option></select></div>
+  </div>
+
+  <section class="results-layout" id="results"></section>
+  <p class="disclaimer">Demo content for layout preview only. Scholarship names, award amounts, eligibility, deadlines, and availability must be verified against each university’s official source before publication.</p>
+
+  <section class="cta" id="consultation">
+    <div><h2>Not Sure Which Scholarship Is Right for You?</h2><p>Share your academic background and study goals. Our team can help you explore opportunities that may align with your profile.</p></div>
+    <a class="btn-primary" href="mailto:admissions@example.com?subject=Scholarship%20Consultation">Get Free Consultation</a>
+  </section>
+</main>
+
+<div class="compare-bar" id="compareBar">
+  <div class="container compare-inner">
+    <div class="compare-summary"><strong id="compareCount">0 scholarships selected</strong><span>Select up to 3 opportunities to compare side by side.</span></div>
+    <div class="compare-actions"><button class="clear" id="clearCompare">Clear selection</button><button class="compare-open" id="openCompare">Compare Scholarships →</button></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head"><h2 id="modalTitle">Compare Scholarships</h2><button class="close" id="closeModal" aria-label="Close">×</button></div>
+    <div class="compare-table-wrap"><div id="compareTable"></div></div>
+  </div>
+</div>
+
+<footer class="app-footer"><div class="app-footer-inner"><div class="app-foot-grid">
+<div><a class="app-logo" href="index.html">USA PROGRAM<span>YOUR FUTURE. YOUR PATHWAY.</span></a><p>Helping students explore educational opportunities and prepare for their future in the United States.</p></div>
+<div><h4>Explore</h4><a href="index.html#universities">Universities</a><a href="university-detail.html">University Detail</a><a href="find-scholarships.html">Find Scholarships</a><a href="check-eligibility.html">Check Eligibility</a><a href="plan-application.html">Plan Your Application</a></div>
+<div><h4>Programs</h4><a href="dual-diploma.html">Dual Diploma</a><a href="academic-english.html">Academic English</a><a href="university-pathway.html">University Pathway</a><a href="cte.html">CTE</a></div>
+<div><h4>Your Journey</h4><a href="choose.html">Choose</a><a href="apply.html">Apply</a><a href="prepare.html">Prepare</a><a href="index.html#partners">Partner with Us</a><a href="index.html#contact">Contact Us</a></div>
+</div><div class="app-copy">© 2026 USA Program. All Rights Reserved. · Scholarship information is subject to change. Always confirm details with the university.</div></div></footer>
+
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages/find-scholarships.js"></script>
+</body>
+</html>
