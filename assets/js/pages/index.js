@@ -1,2 +1,41 @@
-function filterUniversities(){const q=document.getElementById('uniSearch').value.toLowerCase(),level=document.getElementById('uniLevel').value,region=document.getElementById('uniRegion').value,type=document.getElementById('uniType').value;document.querySelectorAll('.uni').forEach(card=>{const match=card.dataset.name.includes(q)&&(!level||card.dataset.level.includes(level))&&(!region||card.dataset.region===region)&&(!type||card.dataset.type===type);card.style.display=match?'block':'none'})}
-function send(e){e.preventDefault();const t=document.getElementById('toast');t.style.display='block';setTimeout(()=>t.style.display='none',4000);e.target.reset()}
+const fmtYr=v=>v&&v.startsWith('$')?v+'/yr':v;
+function renderUniversities(items){
+ const list=document.getElementById('unilist');
+ if(!list)return;
+ const slice=(items||[]).slice(0,6);
+ if(!slice.length){
+  list.innerHTML='<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px 0">No matching universities found. <a href="pages/journey/choose.html#university-search" style="color:var(--blue);font-weight:700">Browse all 20 universities →</a></p>';
+  return;
+ }
+ list.innerHTML=slice.map(u=>`
+  <article class="uni" data-name="${(u.name+' '+u.city+' '+u.state).toLowerCase()}" data-region="${u.region}" data-type="${u.type}" data-level="${u.level}">
+   <img src="${u.img}" alt="${u.name}" loading="lazy">
+   <div class="uni-body">
+    <span class="badge">${u.ranking}</span>
+    <h3>${u.name}</h3>
+    <p>${u.city}, ${u.state} · ${u.region}</p>
+    <small>${u.levelLabel} · ${u.type} · Tuition: ${fmtYr(u.tuition)} (Est. Total: ${u.total})</small>
+    <a class="link" href="pages/universities/university-${u.id}.html">Explore profile →</a>
+   </div>
+  </article>`).join('');
+}
+function filterUniversities(){
+ if(!window.USA_UNIVERSITIES)return;
+ const q=document.getElementById('uniSearch').value.toLowerCase().trim();
+ const level=document.getElementById('uniLevel').value;
+ const region=document.getElementById('uniRegion').value;
+ const type=document.getElementById('uniType').value;
+ const filtered=window.USA_UNIVERSITIES.filter(u=>{
+  const text=(u.name+' '+u.city+' '+u.state).toLowerCase();
+  return text.includes(q)&&(!level||u.level.includes(level))&&(!region||u.region===region)&&(!type||u.type===type);
+ });
+ renderUniversities(filtered);
+}
+function send(e){
+ e.preventDefault();
+ const t=document.getElementById('toast');
+ t.style.display='block';
+ setTimeout(()=>t.style.display='none',4000);
+ e.target.reset();
+}
+if(window.USA_UNIVERSITIES)renderUniversities(window.USA_UNIVERSITIES);

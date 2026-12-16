@@ -1,21 +1,7 @@
-const scholarships = [
- {id:1,name:"International Student Excellence Award",university:"University of Oregon",location:"Oregon",level:"Undergraduate",field:"Business",type:"Merit-based",amount:15000,amountText:"Up to $15,000",period:"per year",deadline:"March 15, 2027",status:"Open",gpa:"3.5 (illustrative)",english:"As required by the university",coverage:"Tuition support",renewal:"Subject to university renewal criteria"},
- {id:2,name:"Global Academic Achievement Scholarship",university:"University of Utah",location:"Utah",level:"Undergraduate",field:"Engineering",type:"Merit-based",amount:10000,amountText:"Up to $10,000",period:"per year",deadline:"April 1, 2027",status:"Open",gpa:"3.3 (illustrative)",english:"As required by the university",coverage:"Tuition support",renewal:"Subject to university renewal criteria"},
- {id:3,name:"International Transfer Award",university:"Florida Atlantic University",location:"Florida",level:"Undergraduate",field:"Computer Science",type:"Merit-based",amount:5000,amountText:"Up to $5,000",period:"per year",deadline:"May 10, 2027",status:"Upcoming",gpa:"Varies by applicant",english:"As required by the university",coverage:"Tuition support",renewal:"Subject to university renewal criteria"},
- {id:4,name:"Graduate Global Scholars Award",university:"DePaul University",location:"Illinois",level:"Graduate",field:"Business",type:"Departmental",amount:20000,amountText:"Up to $20,000",period:"total award",deadline:"February 1, 2027",status:"Open",gpa:"Program-specific",english:"As required by the university",coverage:"Tuition support",renewal:"Program-specific conditions"},
- {id:5,name:"International Student Support Grant",university:"Auburn University",location:"Alabama",level:"Undergraduate",field:"Education",type:"Need-based",amount:4000,amountText:"Up to $4,000",period:"per year",deadline:"June 1, 2027",status:"Upcoming",gpa:"Varies by applicant",english:"As required by the university",coverage:"Financial support; confirm coverage",renewal:"Subject to university review"},
- {id:6,name:"Graduate Merit Scholarship",university:"University of Houston–Victoria",location:"Texas",level:"Graduate",field:"Arts & Humanities",type:"Merit-based",amount:12000,amountText:"Up to $12,000",period:"per year",deadline:"March 30, 2027",status:"Open",gpa:"Program-specific",english:"As required by the university",coverage:"Tuition support",renewal:"Subject to university renewal criteria"}
-];
-
-const scholarshipVisuals = {
-  1:{url:"assets/img/campus-main-building.jpg",label:"CAMPUS & STUDENT LIFE",mark:"UO"},
-  2:{url:"assets/img/university-library.jpg",label:"ACADEMIC EXCELLENCE",mark:"UU"},
-  3:{url:"assets/img/campus-courtyard.jpg",label:"STUDENT OPPORTUNITIES",mark:"FAU"},
-  4:{url:"assets/img/graduation.jpg",label:"GRADUATE STUDIES",mark:"DU"},
-  5:{url:"assets/img/classroom.jpg",label:"LEARNING & DISCOVERY",mark:"AU"},
-  6:{url:"assets/img/campus-architecture.jpg",label:"GLOBAL SCHOLARS",mark:"UHV"}
-};
-
+// DePaul has no logo in the source PDF, so it keeps the text mark.
+const schoolMark = s => s.uni==="depaul"
+ ? `<span class="card-image-mark">${s.mark}</span>`
+ : `<span class="card-image-mark has-logo"><img src="../../assets/img/universities/logos/${s.uni}.png" alt="${s.university} logo"></span>`;
 const $ = id => document.getElementById(id);
 let selected = [];
 const filters = ["universityFilter","locationFilter","levelFilter","fieldFilter","typeFilter","amountFilter","deadlineFilter"];
@@ -46,9 +32,9 @@ function render(){
  $("results").innerHTML=data.length?data.map(s=>`
   <article class="card">
    <div class="card-image">
-    <img src="${scholarshipVisuals[s.id].url}" alt="Illustrative university campus and student life" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#244b75,#8fb4d1)'">
-    <span class="card-image-mark">${scholarshipVisuals[s.id].mark}</span>
-    <span class="card-image-label">${scholarshipVisuals[s.id].label}</span>
+    <img src="${s.img}" alt="Illustrative university campus and student life" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#244b75,#8fb4d1)'">
+    ${schoolMark(s)}
+    <span class="card-image-label">${s.label}</span>
    </div>
    <div class="card-top"><span class="badge">${s.type}</span><span class="status ${s.status==="Upcoming"?"upcoming":""}">${s.status}</span></div>
    <h3>${s.name}</h3><div class="uni">${s.university} · ${s.location}</div>
@@ -59,7 +45,7 @@ function render(){
     <div><span class="meta-label">APPLICATION DEADLINE</span><span class="meta-value">${s.deadline}</span></div>
     <div><span class="meta-label">ELIGIBILITY</span><span class="meta-value">${s.gpa}</span></div>
    </div>
-   <div class="card-bottom"><a class="text-link" href="#consultation" onclick="event.preventDefault();alert('Scholarship detail page will open here when connected to the full website.')">View Details →</a>
+   <div class="card-bottom"><a class="text-link" href="../universities/university-${s.uni}.html#scholarships">View Details →</a>
    <label class="compare-check"><input type="checkbox" ${selected.includes(s.id)?"checked":""} onchange="toggleCompare(${s.id},this.checked)"> Compare</label></div>
   </article>`).join(""):`<div class="empty"><strong>No scholarships found.</strong><br>Try changing or clearing your filters.</div>`;
  updateCompareBar();

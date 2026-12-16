@@ -29,10 +29,10 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 .app-header,.app-footer{font-family:var(--font-body);line-height:1.5}
 .app-header a,.app-footer a{text-decoration:none}
 
-.app-header{position:sticky;top:0;z-index:100;height:72px;background:#fffffff5;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.app-header-inner{width:min(1280px,calc(100% - 48px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.app-logo{font-family:var(--font-display);font-weight:800;color:var(--navy);font-size:20px;letter-spacing:-.4px;line-height:1.15;white-space:nowrap}
-.app-logo span{display:block;font-family:var(--font-body);font-size:9px;font-weight:800;letter-spacing:2px;color:var(--blue)}
+.app-header{position:sticky;top:0;z-index:100;height:72px;background:#fff;border-bottom:1px solid var(--line)}
+.app-header-inner{width:min(1180px,calc(100% - 48px));height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.app-logo{display:inline-flex;align-items:center;flex-shrink:0;text-decoration:none}
+.app-logo img{display:block;height:52px;width:auto}
 .app-nav{display:flex;align-items:center;gap:2px}
 .app-nav a{display:block;padding:8px 10px;border-radius:6px;font-size:var(--fs-xs);font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .app-nav a:hover,.app-nav a.active{color:var(--blue)}
@@ -46,10 +46,9 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 .app-menu-btn{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--white);color:var(--navy);font-size:20px;cursor:pointer}
 
 .app-footer{background:var(--navy-deep);color:#aabbd0;padding:48px 0 22px;font-size:var(--fs-sm)}
-.app-footer-inner{width:min(1280px,calc(100% - 48px));margin:auto}
+.app-footer-inner{width:min(1180px,calc(100% - 48px));margin:auto}
 .app-foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:var(--space-5)}
-.app-footer .app-logo{color:var(--white)}
-.app-footer .app-logo span{color:#8fc1ea}
+.app-footer .app-logo img{height:56px}
 .app-footer p{max-width:340px;margin:12px 0 0}
 .app-footer h4{margin:0 0 10px;color:var(--white);font-size:var(--fs-xs);letter-spacing:1px;text-transform:uppercase}
 .app-footer h4~a{display:block;margin:7px 0;color:#aabbd0}
@@ -68,6 +67,7 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 /* Phones: logo + CTA + menu button don't fit one row, so the CTA moves into the menu. */
 @media(max-width:480px){
   .app-header-inner,.app-footer-inner{width:calc(100% - 30px)}
+  .app-logo img{height:44px}
   .app-cta{display:none}
   .app-nav .app-nav-cta{display:block;margin-top:10px;padding:12px;border-radius:var(--r-sm);background:var(--blue);color:var(--white);text-align:center}
   .app-nav .app-nav-cta:hover{color:var(--white);background:var(--navy)}
@@ -75,3 +75,12 @@ h1,h2,h3,h4{font-family:var(--font-display)}
 
 /* Long CTA labels must wrap on small phones (page CSS sets nowrap). */
 @media(max-width:480px){.cta a.primary{white-space:normal;text-align:center}}
+
+/* Country-code picker on phone fields (added by main.js): the real select sits invisible over the short "+84". */
+.field.has-phone-code{display:grid;grid-template-columns:auto 1fr;column-gap:8px}
+.field.has-phone-code label{grid-column:1/-1}
+.field .phone-code{position:relative;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #dce4ed;border-radius:7px;background:#fff;font-size:13px}
+.field .phone-code:after{content:"";width:6px;height:6px;border:solid #53657a;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.field .phone-code:focus-within{outline:2px solid #102b50;outline-offset:1px}
+.field .phone-code select{position:absolute;inset:0;width:100%;height:100%;padding:0;opacity:0;cursor:pointer}
+.field.has-phone-code input[type=tel]{min-width:0}
