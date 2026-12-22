@@ -1,0 +1,42 @@
+name: Deploy Production
+
+on:
+  push:
+    branches:
+      - production
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy to usaprogram server
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.USAPROGRAM_HOST }}
+          username: ${{ secrets.USAPROGRAM_USERNAME }}
+          key: ${{ secrets.USAPROGRAM_SSH_KEY }}
+          script_stop: true
+          script: |
+            set -e
+            SRC=~/landing_page/usaprogram
+            WEB=/var/www/usaprogram
+
+            if [ ! -d "$SRC/.git" ]; then
+              mkdir -p ~/landing_page
+              git clone https://github.com/IntelliSync-data/usaprogram.git "$SRC"
+            fi
+            cd "$SRC"
+            git fetch origin production
+            git reset --hard origin/production
+
+            # nginx serves $WEB directly (owned by the deploy user, no sudo needed)
+            rsync -a --delete \
+              --exclude='.git*' --exclude='.github' --exclude='claude' \
+              "$SRC"/ "$WEB"/
+
+            echo "Deployed $(git rev-parse --short HEAD) to $WEB"
