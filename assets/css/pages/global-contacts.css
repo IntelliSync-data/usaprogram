@@ -21,7 +21,7 @@ section{padding:68px 0}
 .country{background:white;border:1px solid var(--line);border-radius:13px;padding:22px;transition:.2s;display:flex;flex-direction:column;min-height:270px}
 .country:hover{transform:translateY(-3px);box-shadow:0 15px 38px #102b5018}
 .country-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.flag{font-size:34px;line-height:1}
+.flag{width:44px;height:38px;object-fit:contain}
 .status{font-size:9px;text-transform:uppercase;letter-spacing:.7px;font-weight:800;color:var(--green);background:#eaf6ef;padding:6px 9px;border-radius:30px;white-space:nowrap}
 .country h3{color:var(--navy);font-size:19px;margin:14px 0 2px}
 .role{font-size:10px;color:#9a6a12;font-weight:800;letter-spacing:1px;text-transform:uppercase}
