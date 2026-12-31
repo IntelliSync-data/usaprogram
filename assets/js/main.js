@@ -59,7 +59,7 @@ if (document.querySelector('select[data-country], .field input[type=tel]')) {
       const code = country.form?.querySelector('select[name=phone_code]');
       const hit = list.find(([name]) => name === country.value);
       if (!code || !hit) return;
-      code.value = hit[1];
+      code.selectedIndex = list.indexOf(hit); // +1, +7 are shared, so select by position
       code.dispatchEvent(new Event('change'));
     });
   });

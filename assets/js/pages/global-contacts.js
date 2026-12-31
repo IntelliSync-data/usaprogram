@@ -1,5 +1,5 @@
 function filterCountries(){
- const q=document.getElementById('search').value.toLowerCase().trim();
+ const q=document.getElementById('search').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').trim();
  const t=document.getElementById('type').value;
  let count=0;
  document.querySelectorAll('.country').forEach(c=>{

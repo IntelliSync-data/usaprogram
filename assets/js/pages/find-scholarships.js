@@ -36,9 +36,9 @@ function render(){
     ${schoolMark(s)}
     <span class="card-image-label">${s.label}</span>
    </div>
-   <div class="card-top"><span class="badge">${s.type}</span><span class="status ${s.status==="Upcoming"?"upcoming":""}">${s.status}</span></div>
+   <div class="card-top"><span class="badge">${s.type}</span><span class="status ${s.status.toLowerCase()}">${s.status}</span></div>
    <h3>${s.name}</h3><div class="uni">${s.university} · ${s.location}</div>
-   <div class="amount">${s.amountText}<small> / ${s.period}</small></div>
+   <div class="amount">${s.amountText}<small> ${s.period}</small></div>
    <div class="card-meta">
     <div><span class="meta-label">STUDY LEVEL</span><span class="meta-value">${s.level}</span></div>
     <div><span class="meta-label">ACADEMIC FIELD</span><span class="meta-value">${s.field}</span></div>
@@ -65,7 +65,7 @@ function updateCompareBar(){
 function openCompare(){
  if(selected.length<2)return;
  const rows=selected.map(id=>scholarships.find(s=>s.id===id));
- const fields=[["University",s=>s.university],["Location",s=>s.location],["Award Amount",s=>`${s.amountText} / ${s.period}`],["Study Level",s=>s.level],["Academic Field",s=>s.field],["Scholarship Type",s=>s.type],["Eligibility / GPA",s=>s.gpa],["English Requirement",s=>s.english],["Coverage",s=>s.coverage],["Application Deadline",s=>s.deadline],["Status",s=>s.status],["Renewal Conditions",s=>s.renewal]];
+ const fields=[["University",s=>s.university],["Location",s=>s.location],["Award Amount",s=>`${s.amountText} ${s.period}`],["Study Level",s=>s.level],["Academic Field",s=>s.field],["Scholarship Type",s=>s.type],["Eligibility / GPA",s=>s.gpa],["English Requirement",s=>s.english],["Coverage",s=>s.coverage],["Application Deadline",s=>s.deadline],["Status",s=>s.status],["Renewal Conditions",s=>s.renewal]];
  let table='<table class="compare-table"><thead><tr><th>Comparison</th>'+rows.map(s=>`<th>${s.name}</th>`).join("")+'</tr></thead><tbody>';
  fields.forEach(([label,fn])=>{table+=`<tr><th class="table-label">${label}</th>`+rows.map(s=>`<td>${fn(s)}</td>`).join("")+'</tr>';});
  table+='</tbody></table><p class="disclaimer">Comparison uses sample data for demonstration. Confirm current award values and requirements with each university’s official scholarship page.</p>';

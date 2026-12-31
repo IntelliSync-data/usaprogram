@@ -24,4 +24,5 @@ el("clearPlan").addEventListener("click",()=>{if(confirm("Clear all tasks from t
 try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved){for(const k in fields)el(fields[k]).value=saved[k]||"";checks.forEach((c,i)=>c.checked=!!(saved.checks||[])[i]);tasks=saved.tasks||[];nextId=Math.max(0,...tasks.map(t=>t.id))+1;}}catch(e){}
 checks.forEach(c=>c.addEventListener("change",()=>{updateChecklist();save();}));
 Object.values(fields).forEach(id=>{el(id).addEventListener("input",save);el(id).addEventListener("change",save);});
+addEventListener("storage",e=>{if(e.key===KEY)location.reload();});
 updateChecklist();renderTasks();
