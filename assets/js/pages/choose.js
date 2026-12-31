@@ -77,6 +77,13 @@ function filterUniversities(){
  });
  document.getElementById('count').textContent='Showing '+visible+' partner universit'+(visible===1?'y':'ies');
 }
+document.getElementById('sort').addEventListener('change',e=>{
+ const order=window.USA_UNIVERSITIES.map(u=>u.id);
+ const by={'Name: A–Z':(a,b)=>a.dataset.name.localeCompare(b.dataset.name),'Location':(a,b)=>a.dataset.state.localeCompare(b.dataset.state)}[e.target.value]
+  ||((a,b)=>order.indexOf(a.dataset.id)-order.indexOf(b.dataset.id));
+ const cards=document.getElementById('cards');
+ cards.append(...[...cards.children].sort(by));
+});
 renderChooseUniversities();
 renderCompareTable();
 filterUniversities();

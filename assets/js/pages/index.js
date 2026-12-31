@@ -1,10 +1,10 @@
 const fmtYr=v=>v&&v.startsWith('$')?v+'/yr':v;
-function renderUniversities(items){
+function renderUniversities(items,max=6){
  const list=document.getElementById('unilist');
  if(!list)return;
- const slice=(items||[]).slice(0,6);
+ const slice=(items||[]).slice(0,max);
  if(!slice.length){
-  list.innerHTML='<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px 0">No matching universities found. <a href="pages/journey/choose.html#university-search" style="color:var(--blue);font-weight:700">Browse all 20 universities →</a></p>';
+  list.innerHTML='<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:24px 0">No matching universities found. <a href="pages/journey/choose.html#university-search" style="color:var(--blue);font-weight:700">Browse all universities →</a></p>';
   return;
  }
  list.innerHTML=slice.map(u=>`
@@ -18,6 +18,10 @@ function renderUniversities(items){
     <a class="link" href="pages/universities/university-${u.id}.html">Explore profile →</a>
    </div>
   </article>`).join('');
+ if(items.length>max&&items!==window.USA_UNIVERSITIES){
+  list.insertAdjacentHTML('beforeend',`<button type="button" class="btn" style="grid-column:1/-1;justify-self:center">Show all ${items.length} universities</button>`);
+  list.lastElementChild.onclick=()=>renderUniversities(items,Infinity);
+ }
 }
 function filterUniversities(){
  if(!window.USA_UNIVERSITIES)return;
